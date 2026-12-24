@@ -180,8 +180,8 @@ function musicNote(freq,when,duration,volume=.12){
 function scheduleMusic(){
   if(!musicOn||!musicContext)return;
   const item=melody[musicStep%melody.length],when=musicContext.currentTime+.035;
-  musicNote(item.n,when,item.d*.92,musicStep%4===0?.105:.085);
-  if(musicStep%4===0)musicNote(item.n/2,when,.9,.027);
+  musicNote(item.n,when,item.d*.92,musicStep%4===0?.14:.115);
+  if(musicStep%4===0)musicNote(item.n/2,when,.9,.04);
   musicStep++;
   musicTimer=setTimeout(scheduleMusic,item.d*1000);
 }
@@ -192,7 +192,7 @@ async function startChristmasMusic(){
     if(!AudioCtx)return;
     if(!musicContext){musicContext=new AudioCtx();musicMaster=musicContext.createGain();musicMaster.gain.value=.0001;musicMaster.connect(musicContext.destination);}
     await musicContext.resume();
-    musicOn=true;musicMaster.gain.cancelScheduledValues(musicContext.currentTime);musicMaster.gain.setTargetAtTime(.72,musicContext.currentTime,.8);
+    musicOn=true;musicMaster.gain.cancelScheduledValues(musicContext.currentTime);musicMaster.gain.setTargetAtTime(.92,musicContext.currentTime,.8);
     musicLabel.textContent='Christmas music · On';musicToggle.setAttribute('aria-pressed','true');musicToggle.setAttribute('aria-label','Turn Christmas music off');
     scheduleMusic();
   }catch(e){musicLabel.textContent='Tap for music';}
@@ -205,6 +205,8 @@ function stopChristmasMusic(){
 function toggleChristmasMusic(){if(musicOn)stopChristmasMusic();else startChristmasMusic();}
 musicToggle.addEventListener('click',e=>{e.stopPropagation();toggleChristmasMusic();});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#musicToggle')&&!musicOn)startChristmasMusic();},{once:true,passive:true});
+// Try audible autoplay where the browser permits it; otherwise the first page tap starts playback.
+startChristmasMusic();
 document.addEventListener('keydown',()=>{if(!musicOn)startChristmasMusic();},{once:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&musicOn)stopChristmasMusic();});
 </script>
