@@ -130,12 +130,69 @@ h1 em{color:#e5c98f;font-style:italic}
 @media(max-width:520px){.wander-button{font-size:.72rem;padding:11px 14px}.wander-button.left{top:38%;left:10px}.wander-button.right{top:62%;right:10px}}
 @media(prefers-reduced-motion:reduce){.wander-button{animation:none!important;opacity:1;transform:none!important}}
 
+
+/* A cinematic after-hours arrival, before the first parcel is revealed. */
+.intro-curtain{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px 18px calc(34px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 34%,#3b5948 0,#20382e 48%,#111f19 100%);transition:opacity .85s ease,visibility .85s ease;overflow:hidden}
+.intro-curtain:before,.intro-curtain:after{content:"";position:absolute;width:min(82vw,560px);aspect-ratio:1;border:1px solid #d1ad6b33;border-radius:50%;pointer-events:none}
+.intro-curtain:after{width:min(105vw,720px);border-color:#d1ad6b1c}
+.intro-curtain.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{position:relative;width:min(100%,470px);padding:clamp(27px,7vw,48px) 23px 34px;text-align:center;border:1px solid #d1ad6b99;background:linear-gradient(155deg,#f8f0df 0,#eee2ca 100%);color:#2d4335;box-shadow:0 25px 90px #080f0b99,inset 0 0 0 6px #fff8e9}
+.intro-card:before{content:"";position:absolute;inset:10px;border:1px solid #cbb78e;pointer-events:none}
+.intro-postmark{position:relative;font:700 .59rem Arial,sans-serif;letter-spacing:.2em;color:#987744}
+.intro-emblem{position:relative;margin:24px auto 18px;width:82px;height:82px;display:grid;place-items:center;border:1px solid #c6a56b;border-radius:50%;font-size:2.65rem;color:#a94f4b;box-shadow:0 0 0 6px #d1ad6b1c,0 8px 24px #54452a22;animation:postmarkFloat 3.2s ease-in-out infinite}
+.intro-overline{position:relative;font:700 .61rem Arial,sans-serif;letter-spacing:.2em;color:#a94f4b;margin:0 0 12px}
+.intro-card h2{position:relative;font:400 clamp(1.85rem,7vw,2.55rem)/1.12 Georgia,serif;margin:0 0 15px;color:#263d30}
+.intro-card h2 em{color:#a94f4b}
+.intro-copy{position:relative;max-width:320px;margin:0 auto;color:#687261;font: .83rem/1.75 Arial,sans-serif}
+.intro-rule{position:relative;display:flex;align-items:center;gap:12px;width:100%;max-width:190px;margin:23px auto;color:#b28d50}
+.intro-rule:before,.intro-rule:after{content:"";height:1px;flex:1;background:#cbb78e}
+.begin-delivery{position:relative;border:0;background:#a94f4b;color:#fff8e9;padding:14px 20px;min-width:220px;font:700 .7rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 0 #743633;transition:transform .2s,box-shadow .2s}
+.begin-delivery:hover{transform:translateY(-2px);box-shadow:0 7px 0 #743633}
+.begin-delivery span{margin-left:10px;font-size:1rem}
+.intro-card small{position:relative;display:block;margin-top:23px;font: .55rem Arial,sans-serif;letter-spacing:.16em;color:#8c8876}
+.intro-bottom{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));font: .56rem Arial,sans-serif;letter-spacing:.18em;color:#d8c59b99;text-align:center}
+@keyframes postmarkFloat{50%{transform:translateY(-5px) rotate(3deg);box-shadow:0 0 0 9px #d1ad6b1c,0 12px 26px #54452a22}}
+.delivery-progress{max-width:510px;margin:0 auto 26px;padding:13px 16px 11px;border:1px solid #c5a96e55;background:#14271f88}
+.progress-top{display:flex;justify-content:space-between;gap:10px;color:#e5ca91;font:700 .57rem Arial,sans-serif;letter-spacing:.15em}
+.progress-track{height:3px;background:#ffffff24;margin:11px 0 9px;overflow:hidden}
+.progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b98d4c,#f0d99f);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.progress-stops{display:flex;justify-content:space-between}
+.progress-stops i{width:7px;height:7px;border:1px solid #c5a96e;border-radius:50%;background:#20382e;transition:background .25s,transform .25s}
+.progress-stops i.done{background:#e5ca91;transform:scale(1.25);box-shadow:0 0 9px #e5ca91}
+#progressWhisper{margin:9px 0 0;text-align:center;color:#c8c0ad;font: .68rem/1.4 Arial,sans-serif;letter-spacing:.02em}
+.door-note{box-shadow:0 8px 24px #111d1722}
+.door-note.show{animation:noteArrival .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes noteArrival{0%{opacity:0;transform:translateY(14px) rotateX(-8deg)}70%{opacity:1;transform:translateY(-3px)}100%{transform:none}}
+.stamp.stamped{background:#e8ddc6;box-shadow:inset 0 0 0 3px #d1ad6b;transform:rotate(-2deg) scale(.97)}
+.stamp.stamped span{filter:drop-shadow(0 2px 2px #8e795344)}
+@media(max-width:520px){.intro-card{padding:27px 19px 30px}.delivery-progress{margin-bottom:20px;padding:12px}.intro-bottom{font-size:.49rem}}
+@media(prefers-reduced-motion:reduce){.intro-emblem{animation:none!important}.intro-curtain{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="snow-layer" id="snowLayer" aria-hidden="true"></div><div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn Christmas music on"><span>♫</span><b id="musicLabel">Christmas music · Off</b></button>
 <main>
+<div class="intro-curtain" id="introCurtain">
+  <div class="intro-card">
+    <div class="intro-postmark">NORTH POLE · SPECIAL DELIVERY</div>
+    <div class="intro-emblem">✉</div>
+    <p class="intro-overline">THE POST OFFICE IS CLOSED...</p>
+    <h2>...but one little parcel<br><em>was left behind.</em></h2>
+    <p class="intro-copy">The night clerk was just about to clock out when your name showed up on the last envelope.</p>
+    <div class="intro-rule"><span>✦</span></div>
+    <button id="beginDelivery" class="begin-delivery">Let’s see what it is <span>→</span></button>
+    <small>TAKE YOUR TIME · THERE'S NO RUSH</small>
+  </div>
+  <div class="intro-bottom">A CHRISTMAS DELIVERY, SPECIALLY FOR MIMI</div>
+</div>
 <header><div class="kicker">NORTH POLE · AFTER-HOURS SORTING DESK · 25 DECEMBER 2026</div><h1>Specially<br><em>For You</em></h1><p class="subtitle">A tiny Christmas delivery, a few little detours, and some things the post office almost forgot. Have a look around.</p><div class="garland">✦ ❧ <b>●</b> ❧ ✦</div></header>
+<div class="delivery-progress" id="deliveryProgress" aria-label="Delivery progress">
+  <div class="progress-top"><span>YOUR LITTLE DELIVERY</span><span id="progressCount">0 OF 6 STOPS</span></div>
+  <div class="progress-track"><span id="progressFill"></span></div>
+  <div class="progress-stops"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p id="progressWhisper">The clerk left a few stops for you to discover.</p>
+</div>
 <section class="scene" aria-label="Christmas post office illustration"><div class="scene-inner"><i class="snow">✧</i><i class="snow two">❄</i><span>🎄</span><span>🏤</span><span>📮</span></div></section>
 <section class="section"><div class="label">04 · A note from the sorting desk</div><div class="envelope-card"><span class="envelope" aria-hidden="true">💌</span><div style="font-size:.9rem;color:#6d705f">To: Mimi · From: Gieee</div><button class="open-envelope" id="openLetter" aria-expanded="false" aria-controls="letter">Open the envelope</button><article class="letter" id="letter"><h2>Hi, Mimi! Merry Christmas. ♡</h2><p>Just wanted to send a little Christmas note your way. I appreciate our random kwentos, kulit moments, and quick kamustahans. They're always nice little breaks in the day.</p><p>Minsan biglang may kwento, minsan quick check-in lang, haha. Either way, it's fun catching up whenever we get the chance.</p><p>Hope you get to enjoy the holidays, eat lots of good food, get plenty of rest, and do whatever makes you happy. Sana less stress, more chill days, and maraming masarap na food.</p><p>Anyway, that's my little Christmas note. Wishing you a fun holiday and a new year with good surprises, exciting plans, and lots of reasons to celebrate. More random kwentos next time, haha. 😊</p><p class="signature">Enjoy your Christmas, Mimi!<br>— Gieee</p></article></div></section>
 <section class="section"><div class="label">01 · First stop: the parcels</div><div class="doors"><button class="door" data-note="A little reminder that your random updates are always welcome. Even the very random ones. 😄"><span class="num">01</span><strong>A little reminder</strong><small>Tap to open</small></button><button class="door" data-note="Hope your holidays come with good food, lots of laughs, and absolutely no unnecessary stress."><span class="num">02</span><strong>A little wish</strong><small>Tap to open</small></button><button class="door" data-note="Official Christmas announcement: snacks are important, naps are valid, and today you are allowed to do absolutely nothing productive. 😌"><span class="num">03</span><strong>A tiny silly note</strong><small>Tap to open</small></button></div><div class="door-note" id="doorNote" aria-live="polite">Choose a little door above. ✦</div></section>
@@ -307,6 +364,55 @@ document.addEventListener('click',event=>{
   else if(target.id==='hiddenSeal')playWanderSequence(wanderLines.postscript);
   else if(target.id==='finalButton'&&!target.disabled)playWanderSequence(wanderLines.finale);
   else if(target.id==='lastStamp')playWanderSequence([{text:'One last note. This one is just between you and the post office.',side:'left'},{text:'Delivery complete. Keep the little smile. ♡',side:'bottom'}]);
+});
+
+
+/* Arrival curtain and six-stop delivery tracker. */
+const introCurtain=document.getElementById('introCurtain');
+document.getElementById('beginDelivery').addEventListener('click',()=>{
+  startChristmasMusic();
+  introCurtain.classList.add('leaving');
+  document.body.classList.add('delivery-started');
+  setTimeout(()=>introCurtain.remove(),950);
+  window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+  playWanderSequence(wanderLines.welcome);
+});
+const progressFill=document.getElementById('progressFill');
+const progressCount=document.getElementById('progressCount');
+const progressWhisper=document.getElementById('progressWhisper');
+const progressDots=[...document.querySelectorAll('.progress-stops i')];
+const visitedStops=new Set();
+const progressMessages=[
+  'The parcels have all been opened. The clerk looks relieved.',
+  'A little winter weather, courtesy of you.',
+  'All three stamps have been checked and approved.',
+  'The most important letter has found its way to you.',
+  'The postscript has officially been rescued.',
+  'Every little delivery has found its destination. ♡'
+];
+function refreshDeliveryProgress(){
+  const count=visitedStops.size;
+  progressCount.textContent=count+' OF 6 STOPS';
+  progressFill.style.width=(count/6*100)+'%';
+  progressDots.forEach((dot,index)=>dot.classList.toggle('done',visitedStops.has(index)));
+  progressWhisper.textContent=count?progressMessages[Math.max(...visitedStops)]: 'The clerk left a few stops for you to discover.';
+  if(count===6)document.getElementById('completion').classList.add('show');
+}
+document.addEventListener('click',event=>{
+  const t=event.target.closest('.door,#snowGlobe,.stamp,#openLetter,#hiddenSeal,#lastStamp');
+  if(!t)return;
+  setTimeout(()=>{
+    if(t.classList.contains('door')&&doors.every(d=>d.classList.contains('opened')))visitedStops.add(0);
+    if(t.id==='snowGlobe')visitedStops.add(1);
+    if(t.classList.contains('stamp')){
+      t.classList.add('stamped');
+      if([...document.querySelectorAll('.stamp')].every(s=>s.classList.contains('stamped')))visitedStops.add(2);
+    }
+    if(t.id==='openLetter'&&document.getElementById('letter').classList.contains('show'))visitedStops.add(3);
+    if(t.id==='hiddenSeal'&&document.getElementById('hiddenWish').classList.contains('show'))visitedStops.add(4);
+    if(t.id==='lastStamp'&&document.getElementById('lastSecret').classList.contains('show'))visitedStops.add(5);
+    refreshDeliveryProgress();
+  },0);
 });
 
 </script>
