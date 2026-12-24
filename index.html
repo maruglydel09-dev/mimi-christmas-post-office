@@ -86,6 +86,21 @@ h1 em{color:#e5c98f;font-style:italic}
 .completion{display:none;text-align:center;color:#e9d39f;margin:16px auto 0;font-size:1.1rem;letter-spacing:.04em}
 .completion.show{display:block;animation:appear .7s ease}
 @media(max-width:520px){.globe-card{gap:12px;padding:13px}.globe{flex-basis:96px;width:96px;height:96px;font-size:2.7rem}.stamps{gap:7px}.stamp{font-size:.65rem;padding:10px 4px}}
+
+/* Grand letter reveal: a little ceremony for the most important note. */
+.envelope-card{isolation:isolate;overflow:hidden}
+.envelope-card:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 36%,#f4d58a99 0, #f4d58a33 28%,transparent 68%)}
+.envelope-card.grand-opening:before{animation:goldenReveal 1.9s ease both}
+.envelope,.envelope-card>div,.open-envelope,.letter{position:relative;z-index:1}
+.envelope{transform-origin:50% 70%}
+.envelope.grand-open{animation:grandEnvelope 1.35s cubic-bezier(.2,.8,.2,1) both}
+.envelope-card.grand-opening:after{content:"✦";position:absolute;z-index:2;left:50%;top:32%;font-size:1.7rem;color:#b88a3e;pointer-events:none;text-shadow:0 0 16px #e7c477;animation:sealBreak 1.2s ease-out both}
+.letter.grand-letter{transform-origin:50% 0;animation:letterUnfold .95s cubic-bezier(.18,.82,.25,1) 1.18s both}
+@keyframes goldenReveal{0%{opacity:0}24%{opacity:1}100%{opacity:.45}}
+@keyframes grandEnvelope{0%{transform:translateY(0) scale(1)}18%{transform:translateY(5px) scale(.96)}42%{transform:translateY(-15px) scale(1.13) rotate(-4deg)}62%{transform:translateY(-22px) scale(1.17) rotate(3deg)}82%{transform:translateY(-7px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+@keyframes sealBreak{0%{opacity:0;transform:translate(-50%,18px) scale(.1) rotate(-35deg)}32%{opacity:1;transform:translate(-50%,-10px) scale(1.7) rotate(20deg)}65%{opacity:1;transform:translate(-50%,-25px) scale(1.15) rotate(45deg)}100%{opacity:0;transform:translate(-50%,-48px) scale(.5) rotate(90deg)}}
+@keyframes letterUnfold{0%{opacity:0;transform:translateY(38px) scaleY(.16) rotateX(-22deg);filter:blur(5px)}65%{opacity:1;transform:translateY(-5px) scaleY(1.035) rotateX(0);filter:blur(0)}100%{opacity:1;transform:translateY(0) scaleY(1);filter:none}}
+@media(prefers-reduced-motion:reduce){.envelope-card.grand-opening:before,.envelope.grand-open,.envelope-card.grand-opening:after,.letter.grand-letter{animation:none!important}}
 </style>
 </head>
 <body>
@@ -118,7 +133,21 @@ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches
 function revealScroll(el){el.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'});}
 function burstAt(x,y){if(reduceMotion)return;const symbols=['✦','❄','♡','✧'];for(let i=0;i<18;i++){const b=document.createElement('span');b.className='burst';b.textContent=symbols[i%symbols.length];b.style.left=x+'px';b.style.top=y+'px';const a=(Math.PI*2*i)/18,r=45+Math.random()*65;b.style.setProperty('--dx',Math.cos(a)*r+'px');b.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),1000);}}
 const letterBtn=document.getElementById('openLetter');
-letterBtn.addEventListener('click',()=>{const letter=document.getElementById('letter');letter.classList.toggle('show');letterBtn.setAttribute('aria-expanded',String(letter.classList.contains('show')));letterBtn.textContent=letter.classList.contains('show')?'Fold the letter':'Break the seal & open';const env=document.querySelector('.envelope');env.classList.remove('pop');void env.offsetWidth;env.classList.add('pop');const r=env.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);if(letter.classList.contains('show'))revealScroll(letter);});
+const envelopeCard=document.querySelector('.envelope-card');
+letterBtn.addEventListener('click',()=>{
+  const letter=document.getElementById('letter'),env=document.querySelector('.envelope');
+  if(letter.classList.contains('show')){
+    letter.classList.remove('show','grand-letter');envelopeCard.classList.remove('grand-opening');env.classList.remove('grand-open');
+    letterBtn.setAttribute('aria-expanded','false');letterBtn.textContent='Break the seal & open';return;
+  }
+  letter.classList.add('show','grand-letter');envelopeCard.classList.remove('grand-opening');env.classList.remove('grand-open');
+  void envelopeCard.offsetWidth;envelopeCard.classList.add('grand-opening');env.classList.add('grand-open');
+  letterBtn.disabled=true;letterBtn.textContent='A special delivery is unfolding…';letterBtn.setAttribute('aria-expanded','true');
+  const r=env.getBoundingClientRect();
+  burstAt(r.left+r.width/2,r.top+r.height/2);
+  if(!reduceMotion){setTimeout(()=>burstAt(r.left+r.width/2,r.top+r.height/2),420);setTimeout(()=>burstAt(r.left+r.width/2,r.top+r.height/2),1050);}
+  setTimeout(()=>{letterBtn.disabled=false;letterBtn.textContent='Fold the letter';revealScroll(letter);},reduceMotion?0:1750);
+});
 const doors=[...document.querySelectorAll('.door')],note=document.getElementById('doorNote'),finalButton=document.getElementById('finalButton');
 doors.forEach(door=>door.addEventListener('click',()=>{door.classList.remove('opened');void door.offsetWidth;door.classList.add('opened');door.setAttribute('aria-pressed','true');door.querySelector('small').textContent='Opened ✓';note.textContent=door.dataset.note;note.classList.add('show');const r=door.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);if(doors.every(d=>d.classList.contains('opened'))){finalButton.disabled=false;finalButton.classList.add('ready');finalButton.textContent='✉ Open your final delivery';}}));
 finalButton.addEventListener('click',()=>{if(finalButton.disabled)return;const finalNote=document.getElementById('finalNote');finalNote.classList.toggle('show');finalButton.setAttribute('aria-expanded',String(finalNote.classList.contains('show')));finalButton.textContent=finalNote.classList.contains('show')?'Final delivery opened ♡':'✉ Open your final delivery';if(finalNote.classList.contains('show')){for(let i=0;i<3;i++)setTimeout(()=>burstAt(innerWidth/2,innerHeight*.42),i*240);document.getElementById('lastStamp').style.display='inline-block';revealScroll(finalNote);}});
