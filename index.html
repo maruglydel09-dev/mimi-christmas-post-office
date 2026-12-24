@@ -107,6 +107,29 @@ h1 em{color:#e5c98f;font-style:italic}
 .music-toggle span{color:#e8ca8b;margin-right:6px}
 .music-toggle:focus-visible{outline:2px solid #f8efdd;outline-offset:3px}
 @media(max-width:520px){.music-toggle{right:10px;bottom:10px;padding:10px 13px}}
+
+/* Wandering little prompts: the post office has a playful personality. */
+.wander-layer{position:fixed;inset:0;z-index:26;pointer-events:none;overflow:hidden}
+.wander-button{position:absolute;max-width:min( min(82vw,360px), calc(100vw - 28px));border:1px solid #dfc58d;border-radius:999px;padding:12px 17px;background:linear-gradient(135deg,#fff8e9f5,#f0dfbdF2);color:#294234;box-shadow:0 10px 32px #101c174d, inset 0 1px #fff; font:600 .78rem/1.4 Arial,sans-serif;letter-spacing:.015em;text-align:center;pointer-events:auto;cursor:pointer;opacity:0;transform:translate3d(0,14px,0) scale(.94);animation:wanderIn .62s cubic-bezier(.2,.8,.2,1) forwards,wanderOut .55s ease-in forwards;animation-delay:0s,2.15s;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.wander-button:after{content:"✦";color:#ad8144;margin-left:8px}
+.wander-button.top{top:max(18px,env(safe-area-inset-top));left:50%;transform:translate(-50%,14px) scale(.94)}
+.wander-button.bottom{bottom:max(74px,calc(env(safe-area-inset-bottom) + 66px));left:50%;transform:translate(-50%,14px) scale(.94)}
+.wander-button.left{top:43%;left:14px;transform:translate(-18px,0) scale(.94)}
+.wander-button.right{top:57%;right:14px;transform:translate(18px,0) scale(.94)}
+.wander-button.top{animation-name:wanderTopIn,wanderOut}
+.wander-button.bottom{animation-name:wanderBottomIn,wanderOut}
+.wander-button.left{animation-name:wanderLeftIn,wanderOut}
+.wander-button.right{animation-name:wanderRightIn,wanderOut}
+@keyframes wanderIn{to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes wanderTopIn{to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes wanderBottomIn{to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes wanderLeftIn{to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes wanderRightIn{to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes wanderOut{to{opacity:0;filter:blur(5px);transform:translate3d(0,-12px,0) scale(.92)}}
+.wander-button:active{filter:brightness(.96);box-shadow:0 4px 14px #101c174d}
+@media(max-width:520px){.wander-button{font-size:.72rem;padding:11px 14px}.wander-button.left{top:38%;left:10px}.wander-button.right{top:62%;right:10px}}
+@media(prefers-reduced-motion:reduce){.wander-button{animation:none!important;opacity:1;transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -209,6 +232,83 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#musicToggle')
 startChristmasMusic();
 document.addEventListener('keydown',()=>{if(!musicOn)startChristmasMusic();},{once:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&musicOn)stopChristmasMusic();});
+
+/* A little button wanders around the screen, then dissolves into the next one.
+   Tapping a prompt advances the sequence; it never blocks the main experience. */
+const wanderLayer=document.createElement('div');
+wanderLayer.className='wander-layer';
+wanderLayer.setAttribute('aria-live','polite');
+wanderLayer.setAttribute('aria-atomic','true');
+document.body.appendChild(wanderLayer);
+let wanderQueue=[],wanderTimer=null,wanderActive=null,wanderIndex=0;
+function playWanderSequence(messages){
+  wanderQueue=messages.slice();wanderIndex=0;
+  clearTimeout(wanderTimer);
+  if(wanderActive){wanderActive.remove();wanderActive=null;}
+  showNextWander();
+}
+function showNextWander(){
+  if(!wanderQueue.length){wanderActive=null;return;}
+  const item=wanderQueue.shift();
+  const button=document.createElement('button');
+  button.type='button';button.className='wander-button '+item.side;
+  button.textContent=item.text;
+  button.setAttribute('aria-label',item.text+' Tap to continue');
+  wanderActive=button;wanderLayer.appendChild(button);
+  let advanced=false;
+  const advance=()=>{
+    if(advanced)return;advanced=true;clearTimeout(wanderTimer);
+    button.style.animation='none';button.style.transition='opacity .22s ease, filter .22s ease, transform .22s ease';button.style.opacity='0';button.style.filter='blur(5px)';
+    setTimeout(()=>{button.remove();if(wanderActive===button)wanderActive=null;showNextWander();},reduceMotion?0:220);
+  };
+  button.addEventListener('click',advance);
+  wanderTimer=setTimeout(advance,reduceMotion?1250:2650);
+}
+const wanderLines={
+  welcome:[
+    {text:'Psst... a little delivery found its way here.',side:'top'},
+    {text:'The parcels are pretending they know nothing. 👀',side:'right'},
+    {text:'Maybe try one of the little doors?',side:'bottom'}
+  ],
+  door:[
+    {text:'Ooh! That parcel was hiding something.',side:'top'},
+    {text:'The post office clerk is getting suspicious...',side:'left'},
+    {text:'There are still more little secrets waiting.',side:'right'}
+  ],
+  globe:[
+    {text:'You made it snow! That is officially your fault. ❄',side:'top'},
+    {text:'The tiny town says thank you. ♡',side:'bottom'}
+  ],
+  stamp:[
+    {text:'Stamp approved. Very official. Very important.',side:'left'},
+    {text:'A tiny message is on its way...',side:'right'}
+  ],
+  letter:[
+    {text:'Well, well... the important envelope.',side:'top'},
+    {text:'No rushing this one. Let it unfold. ✨',side:'bottom'}
+  ],
+  postscript:[
+    {text:'Wait. The clerk missed something.',side:'right'},
+    {text:'Of course there is a postscript. There is always a postscript.',side:'left'}
+  ],
+  finale:[
+    {text:'The final delivery has arrived...',side:'top'},
+    {text:'But the post office saved one last little surprise.',side:'bottom'}
+  ]
+};
+playWanderSequence(wanderLines.welcome);
+document.addEventListener('click',event=>{
+  const target=event.target.closest('#openLetter,.door,#snowGlobe,.stamp,#hiddenSeal,#finalButton,#lastStamp');
+  if(!target)return;
+  if(target.id==='openLetter'&&!document.getElementById('letter').classList.contains('show'))playWanderSequence(wanderLines.letter);
+  else if(target.classList.contains('door'))playWanderSequence(wanderLines.door);
+  else if(target.id==='snowGlobe')playWanderSequence(wanderLines.globe);
+  else if(target.classList.contains('stamp'))playWanderSequence(wanderLines.stamp);
+  else if(target.id==='hiddenSeal')playWanderSequence(wanderLines.postscript);
+  else if(target.id==='finalButton'&&!target.disabled)playWanderSequence(wanderLines.finale);
+  else if(target.id==='lastStamp')playWanderSequence([{text:'One last note. This one is just between you and the post office.',side:'left'},{text:'Delivery complete. Keep the little smile. ♡',side:'bottom'}]);
+});
+
 </script>
 </body>
 </html>
