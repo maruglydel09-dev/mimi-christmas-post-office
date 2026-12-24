@@ -258,7 +258,7 @@ function showNextWander(){
   let advanced=false;
   const advance=()=>{
     if(advanced)return;advanced=true;clearTimeout(wanderTimer);
-    button.style.animation='none';button.style.opacity='0';button.style.filter='blur(5px)';
+    button.style.animation='none';button.style.transition='opacity .22s ease, filter .22s ease, transform .22s ease';button.style.opacity='0';button.style.filter='blur(5px)';
     setTimeout(()=>{button.remove();if(wanderActive===button)wanderActive=null;showNextWander();},reduceMotion?0:220);
   };
   button.addEventListener('click',advance);
