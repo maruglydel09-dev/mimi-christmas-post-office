@@ -13,12 +13,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 main{width:min(900px,100%);margin:auto;padding:22px 15px 55px;position:relative}
 header{text-align:center;padding:22px 8px 26px}
 .kicker{font:700 .65rem Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-h1{font-size:clamp(2.8rem,9vw,5.4rem);font-weight:400;line-height:.94;margin:17px 0 13px;color:var(--cream)}
+h1{font-size:clamp(2.8rem,9vw,5.4rem);font-weight:400;line-height:.94;margin:17px 0 13px;color:var(--cream);text-shadow:0 8px 30px #101c1766}
 h1 em{color:#e5c98f;font-style:italic}
 .subtitle{font:.9rem/1.8 Arial,sans-serif;color:#d9d0bc;max-width:470px;margin:auto}
 .garland{color:#e6c887;margin-top:19px;letter-spacing:.45em}.garland b{color:#c87569;font-weight:400}
 .scene{max-width:730px;margin:0 auto 24px;border:1px solid #c5a96e;padding:10px;background:#f4e8cf;box-shadow:0 18px 55px #101c17aa}
-.scene-inner{min-height:150px;border:1px solid #d0bc91;background:linear-gradient(#e6e0d0,#f5ead7);display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,40px);position:relative;overflow:hidden}
+.scene-inner{min-height:190px;border:1px solid #d0bc91;background:radial-gradient(ellipse at 50% 25%,#fff9eb 0,#eee4d2 42%,#d8d4c5 100%);display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,40px);position:relative;overflow:hidden}
 .scene-inner:after{content:"";position:absolute;bottom:0;left:0;right:0;height:30px;background:#d8d2bd}
 .scene-inner span{font-size:clamp(3.3rem,10vw,5.5rem);z-index:1}
 .snow{position:absolute!important;font-size:1rem!important;color:white;top:18px;left:17%;animation:sway 4s infinite alternate}
@@ -30,9 +30,9 @@ h1 em{color:#e5c98f;font-style:italic}
 .envelope{font-size:5rem;display:block;filter:drop-shadow(0 5px 4px #88765a44);transition:transform .25s}
 .open-envelope{border:0;background:var(--red);color:#fff8e9;padding:12px 19px;font:700 .7rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-top:8px}
 .open-envelope:hover{transform:translateY(-2px)}
-.letter{display:none;text-align:left;margin:20px auto 0;max-width:570px;padding:22px;background:#f8f0df;border:1px solid #d9c9a8;line-height:1.8;animation:appear .5s ease}
+.letter{display:none;text-align:left;margin:20px auto 0;max-width:570px;padding:25px 24px;background:linear-gradient(160deg,#fffaf0,#f3e8d2);border:1px solid #d9c9a8;box-shadow:inset 0 0 0 5px #fffaf055,0 10px 25px #273b2d12;line-height:1.8;animation:appear .5s ease}
 .letter.show{display:block}.letter h2{font-size:1.7rem;font-weight:400;color:var(--pine2);margin:0 0 13px}
-.letter p{margin:0 0 13px;font-size:.98rem}
+.letter p{margin:0 0 13px;font-size:1rem;line-height:1.85}
 .signature{font-style:italic;color:var(--red)}
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .door{min-height:145px;border:1px solid #c5a96e;background:linear-gradient(145deg,#395b45,#20382e);color:#f8efdd;cursor:pointer;padding:15px 8px;box-shadow:inset 0 0 0 4px #ffffff0c,0 5px 0 #14251e;transition:.2s}
@@ -135,14 +135,14 @@ h1 em{color:#e5c98f;font-style:italic}
 <body>
 <div class="snow-layer" id="snowLayer" aria-hidden="true"></div><div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn Christmas music on"><span>♫</span><b id="musicLabel">Christmas music · Off</b></button>
 <main>
-<header><div class="kicker">North Pole · Special Delivery · 25 December 2026</div><h1>Specially<br><em>For You</em></h1><p class="subtitle">A small Christmas delivery has arrived for you. The post office says everything is here… probably. ♡</p><div class="garland">✦ ❧ <b>●</b> ❧ ✦</div></header>
+<header><div class="kicker">NORTH POLE · AFTER-HOURS SORTING DESK · 25 DECEMBER 2026</div><h1>Specially<br><em>For You</em></h1><p class="subtitle">A tiny Christmas delivery, a few little detours, and some things the post office almost forgot. Have a look around.</p><div class="garland">✦ ❧ <b>●</b> ❧ ✦</div></header>
 <section class="scene" aria-label="Christmas post office illustration"><div class="scene-inner"><i class="snow">✧</i><i class="snow two">❄</i><span>🎄</span><span>🏤</span><span>📮</span></div></section>
-<section class="section"><div class="label">04 · The note that came with the delivery</div><div class="envelope-card"><span class="envelope" aria-hidden="true">💌</span><div style="font-size:.9rem;color:#6d705f">To: Mimi · From: Gieee</div><button class="open-envelope" id="openLetter" aria-expanded="false" aria-controls="letter">Break the seal & open</button><article class="letter" id="letter"><h2>Hi, Mimi! Merry Christmas. ♡</h2><p>Just sending a little Christmas note your way to say I appreciate you. I enjoy our conversations, whether it's random kwentos, kulit moments, or quick kamustahan in between busy days.</p><p>Even if minsan on and off ang usapan natin, it's always nice hearing from you whenever we get the chance. Small things lang, pero they can make an ordinary day a bit more fun.</p><p>I hope you get to enjoy the holidays, eat lots of good food, get some well-deserved rest, and spend time doing the things that make you happy. Sana less stress and more good days for you.</p><p>Thanks for being someone who's nice to talk to, Mimi. I hope the coming year brings you new opportunities, happy little surprises, and plenty of reasons to smile. Looking forward to more random kwentos whenever they happen. 😊</p><p class="signature">Enjoy the holidays, bebi!<br>— Gieee</p></article></div></section>
-<section class="section"><div class="label">01 · First, sort the little parcels</div><div class="doors"><button class="door" data-note="Just a small reminder: your random kwentos and little updates are appreciated more than you think. ♡"><span class="num">01</span><strong>A little reminder</strong><small>Tap to open</small></button><button class="door" data-note="I hope you get plenty of reasons to laugh, good food to enjoy, and people who make you feel comfortable being yourself."><span class="num">02</span><strong>A little wish</strong><small>Tap to open</small></button><button class="door" data-note="Official Christmas announcement: you are hereby encouraged to rest, enjoy your snacks, and not take life too seriously today. 😌"><span class="num">03</span><strong>A tiny silly note</strong><small>Tap to open</small></button></div><div class="door-note" id="doorNote" aria-live="polite">Choose a little door above. ✦</div></section>
-<section class="extras"><div class="label">02 · A tiny winter pause</div><div class="globe-card"><button class="globe" id="snowGlobe" aria-label="Shake the snow globe">🏡</button><div class="globe-copy"><strong>A tiny snow globe</strong>Give it a tap and let a little snow fall over this tiny Christmas scene. ✦</div></div></section>
-<section class="extras"><div class="label">03 · Stamps from the sorting desk</div><div class="stamps"><button class="stamp" data-stamp="Hope you get a little extra time for the things that make you happy. ♡"><span>🎄</span>Holiday cheer</button><button class="stamp" data-stamp="Sending a pocket-sized reminder that your presence makes conversations a little brighter. ✦"><span>💌</span>Kind words</button><button class="stamp" data-stamp="May the next pages bring good surprises, new stories, and plenty of reasons to smile."><span>⭐</span>For the new year</button></div><div class="stamp-message" id="stampMessage" aria-live="polite">Tap a stamp to read its little message. ♡</div></section>
-<section class="extras"><div class="label">A postscript the clerk nearly missed</div><div style="text-align:center"><button class="open-envelope" id="hiddenSeal" aria-expanded="false" aria-controls="hiddenWish" style="background:#314e3d">✦ A tiny sealed postscript</button></div><div class="hidden-wish" id="hiddenWish">P.S. I hope life is a little kinder to you in the coming year. More peaceful days, more unexpected good things, and more moments where you get to think, “Ay, ang saya naman nito.” You deserve those little wins, Mimi. ♡</div></section>
-<section class="section final-wrap"><div class="label">05 · The final delivery</div><button class="final-lock" id="finalButton" aria-expanded="false" aria-controls="finalNote" disabled>🔒 Open after all three doors</button><div class="final-note" id="finalNote"><h2>One last delivery for you, Mimi. ♡</h2><p>That's all for this little Christmas stop. I hope it added a small smile to your day.</p><p>Wishing you a lovely Christmas and a coming year filled with good surprises, fun stories, and plenty of happy little moments.</p><p style="color:#a94f4b">Merry Christmas, Mimisaur! 🎄</p><button class="open-envelope" id="lastStamp" aria-expanded="false" aria-controls="lastSecret" style="display:none;background:#314e3d;margin-top:14px">Wait... one stamp was left un-delivered ✦</button><div class="hidden-wish" id="lastSecret">Actually, there's one more thing. I hope you know that even the small, random moments you share can make someone's day a little better. Thank you for being part of a few of mine. No big speech—just wanted you to know. ♡<br><br>— Gieee</div></div></section>
+<section class="section"><div class="label">04 · A note from the sorting desk</div><div class="envelope-card"><span class="envelope" aria-hidden="true">💌</span><div style="font-size:.9rem;color:#6d705f">To: Mimi · From: Gieee</div><button class="open-envelope" id="openLetter" aria-expanded="false" aria-controls="letter">Open the envelope</button><article class="letter" id="letter"><h2>Hi, Mimi! Merry Christmas. ♡</h2><p>Just wanted to send a little Christmas note your way. I appreciate our random kwentos, kulit moments, and quick kamustahans. They're always nice little breaks in the day.</p><p>Minsan biglang may kwento, minsan quick check-in lang, haha. Either way, it's fun catching up whenever we get the chance.</p><p>Hope you get to enjoy the holidays, eat lots of good food, get plenty of rest, and do whatever makes you happy. Sana less stress, more chill days, and maraming masarap na food.</p><p>Anyway, that's my little Christmas note. Wishing you a fun holiday and a new year with good surprises, exciting plans, and lots of reasons to celebrate. More random kwentos next time, haha. 😊</p><p class="signature">Enjoy your Christmas, Mimi!<br>— Gieee</p></article></div></section>
+<section class="section"><div class="label">01 · First stop: the parcels</div><div class="doors"><button class="door" data-note="A little reminder that your random updates are always welcome. Even the very random ones. 😄"><span class="num">01</span><strong>A little reminder</strong><small>Tap to open</small></button><button class="door" data-note="Hope your holidays come with good food, lots of laughs, and absolutely no unnecessary stress."><span class="num">02</span><strong>A little wish</strong><small>Tap to open</small></button><button class="door" data-note="Official Christmas announcement: snacks are important, naps are valid, and today you are allowed to do absolutely nothing productive. 😌"><span class="num">03</span><strong>A tiny silly note</strong><small>Tap to open</small></button></div><div class="door-note" id="doorNote" aria-live="polite">Choose a little door above. ✦</div></section>
+<section class="extras"><div class="label">02 · A quick winter break</div><div class="globe-card"><button class="globe" id="snowGlobe" aria-label="Shake the snow globe">🏡</button><div class="globe-copy"><strong>A tiny snow globe</strong>Give it a tap and let a little snow fall over this tiny Christmas scene. ✦</div></div></section>
+<section class="extras"><div class="label">03 · Little notes from the sorting desk</div><div class="stamps"><button class="stamp" data-stamp="Hope you get extra time for your favorite things. No errands allowed. ♡"><span>🎄</span>Holiday cheer</button><button class="stamp" data-stamp="A tiny stamp for good chats, random jokes, and excellent snack breaks. ✦"><span>💌</span>Kind words</button><button class="stamp" data-stamp="May next year bring fun plans, good surprises, and a few unexpected wins."><span>⭐</span>For the new year</button></div><div class="stamp-message" id="stampMessage" aria-live="polite">Tap a stamp to read its little message. ♡</div></section>
+<section class="extras"><div class="label">A postscript the clerk nearly missed</div><div style="text-align:center"><button class="open-envelope" id="hiddenSeal" aria-expanded="false" aria-controls="hiddenWish" style="background:#314e3d">✦ A tiny sealed postscript</button></div><div class="hidden-wish" id="hiddenWish">P.S. That is all. The clerk just wanted to make sure you got an extra holiday wish. Hope next year is good to you—and sana maraming days na “uy, nice!” 😄</div></section>
+<section class="section final-wrap"><div class="label">05 · Last stop</div><button class="final-lock" id="finalButton" aria-expanded="false" aria-controls="finalNote" disabled>🔒 Open after all three doors</button><div class="final-note" id="finalNote"><h2>One last delivery for you, Mimi. ♡</h2><p>And that wraps up this little Christmas stop. Hope it gave you a tiny break and maybe a smile.</p><p>Have a fun Christmas, enjoy the food, and may next year bring good things (and fewer stressful things, please).</p><p style="color:#a94f4b">Merry Christmas, Mimisaur! 🎄</p><button class="open-envelope" id="lastStamp" aria-expanded="false" aria-controls="lastSecret" style="display:none;background:#314e3d;margin-top:14px">Wait... one stamp was left un-delivered ✦</button><div class="hidden-wish" id="lastSecret">One last thing before the clerk clocks out: thanks for the laughs and random chats. That's it, no dramatic speech. Just wanted to say I appreciate it. Merry Christmas! 🎄<br><br>— Gieee</div></div></section>
 <div class="completion" id="completion">✦ DELIVERY COMPLETE · A LITTLE CHRISTMAS CHEER, JUST FOR YOU ✦</div><div class="footer">Carefully packed for Mimi · Handle with a smile ✦</div>
 </main>
 <script>
@@ -266,14 +266,14 @@ function showNextWander(){
 }
 const wanderLines={
   welcome:[
-    {text:'Psst... a little delivery found its way here.',side:'top'},
-    {text:'The parcels are pretending they know nothing. 👀',side:'right'},
-    {text:'Maybe try one of the little doors?',side:'bottom'}
+    {text:'Psst... your Christmas delivery is here.',side:'top'},
+    {text:'The parcels are acting suspicious. 👀',side:'right'},
+    {text:'Go on, check the little doors.',side:'bottom'}
   ],
   door:[
-    {text:'Ooh! That parcel was hiding something.',side:'top'},
-    {text:'The post office clerk is getting suspicious...',side:'left'},
-    {text:'There are still more little secrets waiting.',side:'right'}
+    {text:'Okay, that parcel had a secret.',side:'top'},
+    {text:'The clerk definitely knows more than they are saying.',side:'left'},
+    {text:'There are still a few stops left.',side:'right'}
   ],
   globe:[
     {text:'You made it snow! That is officially your fault. ❄',side:'top'},
@@ -284,16 +284,16 @@ const wanderLines={
     {text:'A tiny message is on its way...',side:'right'}
   ],
   letter:[
-    {text:'Well, well... the important envelope.',side:'top'},
-    {text:'No rushing this one. Let it unfold. ✨',side:'bottom'}
+    {text:'Ah, the envelope. Finally.',side:'top'},
+    {text:'No rush. Open when you feel like it. ✨',side:'bottom'}
   ],
   postscript:[
-    {text:'Wait. The clerk missed something.',side:'right'},
-    {text:'Of course there is a postscript. There is always a postscript.',side:'left'}
+    {text:'Hold on... the clerk missed a detail.',side:'right'},
+    {text:'Of course there is a postscript. This clerk is not very organized.',side:'left'}
   ],
   finale:[
-    {text:'The final delivery has arrived...',side:'top'},
-    {text:'But the post office saved one last little surprise.',side:'bottom'}
+    {text:'Last stop! Your final delivery is here.',side:'top'},
+    {text:'Wait though... one tiny thing is still waiting.',side:'bottom'}
   ]
 };
 playWanderSequence(wanderLines.welcome);
