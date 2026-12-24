@@ -204,7 +204,7 @@ function stopChristmasMusic(){
 }
 function toggleChristmasMusic(){if(musicOn)stopChristmasMusic();else startChristmasMusic();}
 musicToggle.addEventListener('click',e=>{e.stopPropagation();toggleChristmasMusic();});
-document.addEventListener('pointerdown',()=>{if(!musicOn)startChristmasMusic();},{once:true,passive:true});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#musicToggle')&&!musicOn)startChristmasMusic();},{once:true,passive:true});
 document.addEventListener('keydown',()=>{if(!musicOn)startChristmasMusic();},{once:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&musicOn)stopChristmasMusic();});
 </script>
