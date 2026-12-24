@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#20382e">
+<title>Specially For You</title>
+<style>
+:root{--pine:#20382e;--pine2:#314e3d;--cream:#f7efdf;--paper:#fffaf0;--red:#a94f4b;--gold:#d1ad6b;--muted:#d9d0bc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--pine);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:27px 27px}
+main{width:min(900px,100%);margin:auto;padding:22px 15px 55px;position:relative}
+header{text-align:center;padding:22px 8px 26px}
+.kicker{font:700 .65rem Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2.8rem,9vw,5.4rem);font-weight:400;line-height:.94;margin:17px 0 13px;color:var(--cream)}
+h1 em{color:#e5c98f;font-style:italic}
+.subtitle{font:.9rem/1.8 Arial,sans-serif;color:#d9d0bc;max-width:470px;margin:auto}
+.garland{color:#e6c887;margin-top:19px;letter-spacing:.45em}.garland b{color:#c87569;font-weight:400}
+.scene{max-width:730px;margin:0 auto 24px;border:1px solid #c5a96e;padding:10px;background:#f4e8cf;box-shadow:0 18px 55px #101c17aa}
+.scene-inner{min-height:150px;border:1px solid #d0bc91;background:linear-gradient(#e6e0d0,#f5ead7);display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,40px);position:relative;overflow:hidden}
+.scene-inner:after{content:"";position:absolute;bottom:0;left:0;right:0;height:30px;background:#d8d2bd}
+.scene-inner span{font-size:clamp(3.3rem,10vw,5.5rem);z-index:1}
+.snow{position:absolute!important;font-size:1rem!important;color:white;top:18px;left:17%;animation:sway 4s infinite alternate}
+.snow.two{left:auto;right:19%;top:38px;animation-delay:-2s}
+@keyframes sway{to{transform:translateY(13px) rotate(18deg)}}
+.section{max-width:690px;margin:18px auto 24px}
+.label{text-align:center;color:var(--gold);font:700 .65rem Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 13px}
+.envelope-card{background:var(--paper);color:#3c493c;border:1px solid #d8c8a8;padding:22px;box-shadow:7px 8px 0 #16271f;text-align:center;position:relative}
+.envelope{font-size:5rem;display:block;filter:drop-shadow(0 5px 4px #88765a44);transition:transform .25s}
+.open-envelope{border:0;background:var(--red);color:#fff8e9;padding:12px 19px;font:700 .7rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-top:8px}
+.open-envelope:hover{transform:translateY(-2px)}
+.letter{display:none;text-align:left;margin:20px auto 0;max-width:570px;padding:22px;background:#f8f0df;border:1px solid #d9c9a8;line-height:1.8;animation:appear .5s ease}
+.letter.show{display:block}.letter h2{font-size:1.7rem;font-weight:400;color:var(--pine2);margin:0 0 13px}
+.letter p{margin:0 0 13px;font-size:.98rem}
+.signature{font-style:italic;color:var(--red)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.door{min-height:145px;border:1px solid #c5a96e;background:linear-gradient(145deg,#395b45,#20382e);color:#f8efdd;cursor:pointer;padding:15px 8px;box-shadow:inset 0 0 0 4px #ffffff0c,0 5px 0 #14251e;transition:.2s}
+.door:hover{transform:translateY(-3px)}
+.door .num{display:block;color:#e7c98d;font-size:1.6rem;margin-bottom:8px}
+.door strong{display:block;font-size:.92rem;font-weight:400}
+.door small{display:block;color:#d5cdbb;font: .65rem Arial,sans-serif;margin-top:8px}
+.door.opened{background:#f5ead7;color:var(--pine);box-shadow:inset 0 0 0 3px #d7c6a4,0 5px 0 #b8a989}
+.door.opened small{color:#7a6d58}
+.door-note{display:none;margin-top:15px;background:#fffaf0;color:#40513f;border:1px solid #d8c8a8;padding:18px;text-align:center;line-height:1.7;animation:appear .4s ease}
+.door-note.show{display:block}
+.final-wrap{text-align:center;margin-top:27px}
+.final-lock{background:transparent;border:1px dashed #c5a96e;color:#e7d5ad;padding:15px 20px;font:700 .68rem Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:not-allowed;opacity:.65}
+.final-lock.ready{background:var(--red);border-style:solid;color:#fff7e9;opacity:1;cursor:pointer}
+.final-note{display:none;margin:18px auto 0;max-width:650px;padding:25px;background:#fffaf0;color:#40513f;border:1px solid #d8c8a8;text-align:center;animation:appear .7s ease}
+.final-note.show{display:block}.final-note h2{font-size:1.9rem;font-weight:400;color:var(--red);margin:0 0 12px}
+.final-note p{font:.95rem/1.8 Arial,sans-serif;margin:0 0 10px}
+.snow-layer,.sparkle-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.flake{position:absolute;top:-20px;color:#fff8e9;text-shadow:0 0 8px #fff;opacity:.8;animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate3d(35px,110vh,0) rotate(300deg)}}
+.spark{position:absolute;opacity:0;color:#f2d99d;animation:twinkle 2.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.95;transform:scale(1.25)}}
+.burst{position:fixed;z-index:20;pointer-events:none;font-size:17px;animation:burst .95s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.35) rotate(100deg)}}
+.door{perspective:500px}
+.door.opened{animation:doorOpen .45s ease}
+@keyframes doorOpen{0%{transform:rotateY(0)}45%{transform:rotateY(-13deg) translateY(-3px)}100%{transform:rotateY(0)}}
+.envelope.pop{animation:envelopePop .65s ease}
+@keyframes envelopePop{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-7deg)}70%{transform:scale(.96) rotate(4deg)}100%{transform:scale(1)}}
+.final-note.show{box-shadow:0 0 0 1px #d1ad6b,0 0 32px #e8cc9166;animation:finalGlow 2.6s ease-in-out infinite alternate}
+@keyframes finalGlow{to{box-shadow:0 0 0 1px #d1ad6b,0 0 48px #e8cc91aa}}
+.footer{text-align:center;color:#b7b19e;font:.63rem/1.9 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:35px}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:520px){main{padding:16px 11px 42px}.doors{gap:8px}.door{min-height:130px;padding:12px 5px}.door strong{font-size:.82rem}.letter{padding:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+.extras{max-width:690px;margin:25px auto}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stamp{background:#f8f0df;color:#314638;border:2px dashed #b99a60;padding:13px 7px;min-height:105px;cursor:pointer;font: .72rem/1.4 Arial,sans-serif;transition:.2s}
+.stamp span{display:block;font-size:2rem;margin-bottom:6px}
+.stamp:hover{transform:translateY(-3px) rotate(-1deg)}
+.stamp-message,.hidden-wish{display:none;margin:12px auto 0;padding:15px;background:#fffaf0;color:#40513f;border:1px solid #d8c8a8;text-align:center;line-height:1.65}
+.stamp-message.show,.hidden-wish.show{display:block;animation:appear .4s ease}
+.globe-card{display:flex;align-items:center;gap:18px;background:#f8f0df;color:#314638;padding:17px;border:1px solid #d8c8a8}
+.globe{flex:0 0 118px;width:118px;height:118px;border-radius:50%;border:5px solid #d1ad6b;background:radial-gradient(circle at 35% 25%,#fff9df,#b9d0c0 55%,#78947f);box-shadow:inset -9px -10px 18px #20382e33,0 6px 12px #20382e22;display:grid;place-items:center;font-size:3.2rem;position:relative;overflow:hidden;cursor:pointer}
+.globe:before{content:"";position:absolute;inset:9px 20px auto auto;width:25px;height:13px;border-radius:50%;background:#ffffff88;transform:rotate(-35deg)}
+.globe.shake{animation:globeShake .65s ease}
+@keyframes globeShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+.globe-snow{position:absolute;inset:0;pointer-events:none;color:white;font-size:12px;animation:globeFall 1.2s ease-out forwards}
+@keyframes globeFall{from{transform:translateY(-30px);opacity:0}20%{opacity:1}to{transform:translateY(95px);opacity:0}}
+.globe-copy{font:.82rem/1.65 Arial,sans-serif}.globe-copy strong{display:block;font:1.25rem Georgia,serif;margin-bottom:5px}
+.completion{display:none;text-align:center;color:#e9d39f;margin:16px auto 0;font-size:1.1rem;letter-spacing:.04em}
+.completion.show{display:block;animation:appear .7s ease}
+@media(max-width:520px){.globe-card{gap:12px;padding:13px}.globe{flex-basis:96px;width:96px;height:96px;font-size:2.7rem}.stamps{gap:7px}.stamp{font-size:.65rem;padding:10px 4px}}
+</style>
+</head>
+<body>
+<div class="snow-layer" id="snowLayer" aria-hidden="true"></div><div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+<main>
+<header><div class="kicker">North Pole · Special Delivery · 25 December 2026</div><h1>Specially<br><em>For You</em></h1><p class="subtitle">Your name was on the delivery list. There are a few little things waiting for you inside. ♡</p><div class="garland">✦ ❧ <b>●</b> ❧ ✦</div></header>
+<section class="scene" aria-label="Christmas post office illustration"><div class="scene-inner"><i class="snow">✧</i><i class="snow two">❄</i><span>🎄</span><span>🏤</span><span>📮</span></div></section>
+<section class="section"><div class="label">01 · A letter addressed to you</div><div class="envelope-card"><span class="envelope" aria-hidden="true">💌</span><div style="font-size:.9rem;color:#6d705f">To: Mimi · From: Gieee</div><button class="open-envelope" id="openLetter">Break the seal & open</button><article class="letter" id="letter"><h2>Hi, Mimi! Merry Christmas. ♡</h2><p>Just sending a little Christmas note your way to say I appreciate you. I enjoy our conversations, whether it's random kwentos, kulit moments, or quick kamustahan in between busy days.</p><p>Even if minsan on and off ang usapan natin, it's always nice hearing from you whenever we get the chance. Small things lang, pero they can make an ordinary day a bit more fun.</p><p>I hope you get to enjoy the holidays, eat lots of good food, get some well-deserved rest, and spend time doing the things that make you happy. Sana less stress and more good days for you.</p><p>Thanks for being someone who's nice to talk to, Mimi. I hope the coming year brings you new opportunities, happy little surprises, and plenty of reasons to smile. Looking forward to more random kwentos whenever they happen. 😊</p><p class="signature">Enjoy the holidays, bebi!<br>— Gieee</p></article></div></section>
+<section class="section"><div class="label">02 · Three little Christmas doors</div><div class="doors"><button class="door" data-note="Just a small reminder: your random kwentos and little updates are appreciated more than you think. ♡"><span class="num">01</span><strong>A little reminder</strong><small>Tap to open</small></button><button class="door" data-note="I hope you get plenty of reasons to laugh, good food to enjoy, and people who make you feel comfortable being yourself."><span class="num">02</span><strong>A little wish</strong><small>Tap to open</small></button><button class="door" data-note="Official Christmas announcement: you are hereby encouraged to rest, enjoy your snacks, and not take life too seriously today. 😌"><span class="num">03</span><strong>A tiny silly note</strong><small>Tap to open</small></button></div><div class="door-note" id="doorNote" aria-live="polite">Choose a little door above. ✦</div></section>
+<section class="extras"><div class="label">A little corner of winter</div><div class="globe-card"><button class="globe" id="snowGlobe" aria-label="Shake the snow globe">🏡</button><div class="globe-copy"><strong>A tiny snow globe</strong>Give it a tap and let a little snow fall over this tiny Christmas scene. ✦</div></div></section>
+<section class="extras"><div class="label">A few special postage stamps</div><div class="stamps"><button class="stamp" data-stamp="Hope you get a little extra time for the things that make you happy. ♡"><span>🎄</span>Holiday cheer</button><button class="stamp" data-stamp="Sending a pocket-sized reminder that your presence makes conversations a little brighter. ✦"><span>💌</span>Kind words</button><button class="stamp" data-stamp="May the next pages bring good surprises, new stories, and plenty of reasons to smile."><span>⭐</span>For the new year</button></div><div class="stamp-message" id="stampMessage" aria-live="polite">Tap a stamp to read its little message. ♡</div></section>
+<section class="extras"><div class="label">A note tucked away</div><div style="text-align:center"><button class="open-envelope" id="hiddenSeal" style="background:#314e3d">✦ A tiny sealed postscript</button></div><div class="hidden-wish" id="hiddenWish">P.S. I hope life is a little kinder to you in the coming year. More peaceful days, more unexpected good things, and more moments where you get to think, “Ay, ang saya naman nito.” You deserve those little wins, Mimi. ♡</div></section>
+<section class="section final-wrap"><div class="label">03 · The final delivery</div><button class="final-lock" id="finalButton" disabled>🔒 Open after all three doors</button><div class="final-note" id="finalNote"><h2>One last delivery for you, Mimi. ♡</h2><p>That's all for this little Christmas stop. I hope it added a small smile to your day.</p><p>Wishing you a lovely Christmas and a coming year filled with good surprises, fun stories, and plenty of happy little moments.</p><p style="color:#a94f4b">Merry Christmas, Mimisaur! 🎄</p></div></section>
+<div class="completion" id="completion">✦ DELIVERY COMPLETE · A LITTLE CHRISTMAS CHEER, JUST FOR YOU ✦</div><div class="footer">Carefully packed for Mimi · Handle with a smile ✦</div>
+</main>
+<script>
+const snowLayer=document.getElementById('snowLayer'),sparkleLayer=document.getElementById('sparkleLayer');
+for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3===0?'✦':'❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*10)+'px';f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snowLayer.appendChild(f);}
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='spark';s.textContent='✧';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(8+Math.random()*12)+'px';s.style.animationDelay=(-Math.random()*3)+'s';sparkleLayer.appendChild(s);}
+function burstAt(x,y){const symbols=['✦','❄','♡','✧'];for(let i=0;i<18;i++){const b=document.createElement('span');b.className='burst';b.textContent=symbols[i%symbols.length];b.style.left=x+'px';b.style.top=y+'px';const a=(Math.PI*2*i)/18,r=45+Math.random()*65;b.style.setProperty('--dx',Math.cos(a)*r+'px');b.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),1000);}}
+const letterBtn=document.getElementById('openLetter');
+letterBtn.addEventListener('click',()=>{const letter=document.getElementById('letter');letter.classList.toggle('show');letterBtn.textContent=letter.classList.contains('show')?'Fold the letter':'Break the seal & open';const env=document.querySelector('.envelope');env.classList.remove('pop');void env.offsetWidth;env.classList.add('pop');const r=env.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);if(letter.classList.contains('show'))letter.scrollIntoView({behavior:'smooth',block:'center'});});
+const doors=[...document.querySelectorAll('.door')],note=document.getElementById('doorNote'),finalButton=document.getElementById('finalButton');
+doors.forEach(door=>door.addEventListener('click',()=>{door.classList.remove('opened');void door.offsetWidth;door.classList.add('opened');door.querySelector('small').textContent='Opened ✓';note.textContent=door.dataset.note;note.classList.add('show');const r=door.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);if(doors.every(d=>d.classList.contains('opened'))){finalButton.disabled=false;finalButton.classList.add('ready');finalButton.textContent='✉ Open your final delivery';}}));
+finalButton.addEventListener('click',()=>{if(finalButton.disabled)return;const finalNote=document.getElementById('finalNote');finalNote.classList.toggle('show');finalButton.textContent=finalNote.classList.contains('show')?'Final delivery opened ♡':'✉ Open your final delivery';if(finalNote.classList.contains('show')){for(let i=0;i<3;i++)setTimeout(()=>burstAt(innerWidth/2,innerHeight*.42),i*240);finalNote.scrollIntoView({behavior:'smooth',block:'center'});}});
+const globe=document.getElementById('snowGlobe');
+globe.addEventListener('click',()=>{globe.classList.remove('shake');void globe.offsetWidth;globe.classList.add('shake');for(let i=0;i<14;i++){const flake=document.createElement('span');flake.className='globe-snow';flake.textContent=i%3===0?'✦':'❄';flake.style.left=(8+Math.random()*78)+'%';flake.style.top=(-8-Math.random()*25)+'px';flake.style.animationDelay=(Math.random()*.35)+'s';globe.appendChild(flake);setTimeout(()=>flake.remove(),1700);}const r=globe.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);});
+document.querySelectorAll('.stamp').forEach(stamp=>stamp.addEventListener('click',()=>{const box=document.getElementById('stampMessage');box.textContent=stamp.dataset.stamp;box.classList.add('show');const r=stamp.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);}));
+document.getElementById('hiddenSeal').addEventListener('click',()=>{const wish=document.getElementById('hiddenWish');wish.classList.toggle('show');document.getElementById('hiddenSeal').textContent=wish.classList.contains('show')?'✦ Fold the postscript':'✦ A tiny sealed postscript';if(wish.classList.contains('show')){const r=document.getElementById('hiddenSeal').getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);wish.scrollIntoView({behavior:'smooth',block:'center'});}});
+document.getElementById('finalButton').addEventListener('click',()=>{const finalNote=document.getElementById('finalNote');if(finalNote.classList.contains('show')){document.getElementById('completion').classList.add('show');for(let i=0;i<5;i++)setTimeout(()=>burstAt(Math.random()*innerWidth,innerHeight*.35+Math.random()*innerHeight*.3),i*180);}});
+</script>
+</body>
+</html>
