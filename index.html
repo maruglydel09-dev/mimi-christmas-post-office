@@ -101,10 +101,16 @@ h1 em{color:#e5c98f;font-style:italic}
 @keyframes sealBreak{0%{opacity:0;transform:translate(-50%,18px) scale(.1) rotate(-35deg)}32%{opacity:1;transform:translate(-50%,-10px) scale(1.7) rotate(20deg)}65%{opacity:1;transform:translate(-50%,-25px) scale(1.15) rotate(45deg)}100%{opacity:0;transform:translate(-50%,-48px) scale(.5) rotate(90deg)}}
 @keyframes letterUnfold{0%{opacity:0;transform:translateY(38px) scaleY(.16) rotateX(-22deg);filter:blur(5px)}65%{opacity:1;transform:translateY(-5px) scaleY(1.035) rotateX(0);filter:blur(0)}100%{opacity:1;transform:translateY(0) scaleY(1);filter:none}}
 @media(prefers-reduced-motion:reduce){.envelope-card.grand-opening:before,.envelope.grand-open,.envelope-card.grand-opening:after,.letter.grand-letter{animation:none!important}}
+
+/* Quiet, original music-box soundtrack control. */
+.music-toggle{position:fixed;z-index:30;right:14px;bottom:14px;border:1px solid #d1ad6b;border-radius:999px;background:#20382eeF;color:#f8efdd;padding:11px 15px;box-shadow:0 5px 18px #101c1766;font:700 .68rem Arial,sans-serif;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px)}
+.music-toggle span{color:#e8ca8b;margin-right:6px}
+.music-toggle:focus-visible{outline:2px solid #f8efdd;outline-offset:3px}
+@media(max-width:520px){.music-toggle{right:10px;bottom:10px;padding:10px 13px}}
 </style>
 </head>
 <body>
-<div class="snow-layer" id="snowLayer" aria-hidden="true"></div><div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+<div class="snow-layer" id="snowLayer" aria-hidden="true"></div><div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn Christmas music on"><span>♫</span><b id="musicLabel">Christmas music · Off</b></button>
 <main>
 <header><div class="kicker">North Pole · Special Delivery · 25 December 2026</div><h1>Specially<br><em>For You</em></h1><p class="subtitle">A small Christmas delivery has arrived for you. The post office says everything is here… probably. ♡</p><div class="garland">✦ ❧ <b>●</b> ❧ ✦</div></header>
 <section class="scene" aria-label="Christmas post office illustration"><div class="scene-inner"><i class="snow">✧</i><i class="snow two">❄</i><span>🎄</span><span>🏤</span><span>📮</span></div></section>
@@ -156,6 +162,51 @@ globe.addEventListener('click',()=>{globe.classList.remove('shake');void globe.o
 document.querySelectorAll('.stamp').forEach(stamp=>stamp.addEventListener('click',()=>{const box=document.getElementById('stampMessage');box.textContent=stamp.dataset.stamp;box.classList.add('show');const r=stamp.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);}));
 document.getElementById('hiddenSeal').addEventListener('click',()=>{const wish=document.getElementById('hiddenWish');wish.classList.toggle('show');document.getElementById('hiddenSeal').setAttribute('aria-expanded',String(wish.classList.contains('show')));document.getElementById('hiddenSeal').textContent=wish.classList.contains('show')?'✦ Fold the postscript':'✦ A tiny sealed postscript';if(wish.classList.contains('show')){const r=document.getElementById('hiddenSeal').getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);revealScroll(wish);}});
 document.getElementById('lastStamp').addEventListener('click',()=>{const secret=document.getElementById('lastSecret');secret.classList.toggle('show');document.getElementById('lastStamp').setAttribute('aria-expanded',String(secret.classList.contains('show')));document.getElementById('lastStamp').textContent=secret.classList.contains('show')?'✦ Fold this little extra note':'Wait... one stamp was left un-delivered ✦';if(secret.classList.contains('show')){document.getElementById('completion').classList.add('show');for(let i=0;i<5;i++)setTimeout(()=>burstAt(Math.random()*innerWidth,innerHeight*.35+Math.random()*innerHeight*.3),i*180);const r=document.getElementById('lastStamp').getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);revealScroll(secret);}});
+
+/* Original, synthesized Christmas music-box melody. Audio starts after the visitor's first gesture
+   because mobile Safari and Chrome require user interaction before sound can play. */
+const musicToggle=document.getElementById('musicToggle'),musicLabel=document.getElementById('musicLabel');
+let musicContext=null,musicMaster=null,musicTimer=null,musicStep=0,musicOn=false;
+const melody=[{n:784,d:.48},{n:659,d:.48},{n:587,d:.48},{n:659,d:.48},{n:784,d:.72},{n:880,d:.24},{n:784,d:.48},{n:659,d:.72},{n:587,d:.24},{n:523,d:.48},{n:587,d:.48},{n:659,d:.48},{n:587,d:.48},{n:523,d:.72},{n:494,d:.24},{n:523,d:.85}];
+function musicNote(freq,when,duration,volume=.12){
+  const osc=musicContext.createOscillator(),tone=musicContext.createOscillator(),gain=musicContext.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(freq,when);
+  tone.type='triangle';tone.frequency.setValueAtTime(freq*2.01,when);
+  const mix=musicContext.createGain();mix.gain.value=.16;
+  osc.connect(gain);tone.connect(mix);mix.connect(gain);gain.connect(musicMaster);
+  gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.025);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  osc.start(when);tone.start(when);osc.stop(when+duration+.04);tone.stop(when+duration+.04);
+}
+function scheduleMusic(){
+  if(!musicOn||!musicContext)return;
+  const item=melody[musicStep%melody.length],when=musicContext.currentTime+.035;
+  musicNote(item.n,when,item.d*.92,musicStep%4===0?.105:.085);
+  if(musicStep%4===0)musicNote(item.n/2,when,.9,.027);
+  musicStep++;
+  musicTimer=setTimeout(scheduleMusic,item.d*1000);
+}
+async function startChristmasMusic(){
+  if(musicOn)return;
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    if(!musicContext){musicContext=new AudioCtx();musicMaster=musicContext.createGain();musicMaster.gain.value=.0001;musicMaster.connect(musicContext.destination);}
+    await musicContext.resume();
+    musicOn=true;musicMaster.gain.cancelScheduledValues(musicContext.currentTime);musicMaster.gain.setTargetAtTime(.72,musicContext.currentTime,.8);
+    musicLabel.textContent='Christmas music · On';musicToggle.setAttribute('aria-pressed','true');musicToggle.setAttribute('aria-label','Turn Christmas music off');
+    scheduleMusic();
+  }catch(e){musicLabel.textContent='Tap for music';}
+}
+function stopChristmasMusic(){
+  if(!musicOn)return;musicOn=false;clearTimeout(musicTimer);
+  if(musicContext&&musicMaster){musicMaster.gain.cancelScheduledValues(musicContext.currentTime);musicMaster.gain.setTargetAtTime(.0001,musicContext.currentTime,.22);}
+  musicLabel.textContent='Christmas music · Off';musicToggle.setAttribute('aria-pressed','false');musicToggle.setAttribute('aria-label','Turn Christmas music on');
+}
+function toggleChristmasMusic(){if(musicOn)stopChristmasMusic();else startChristmasMusic();}
+musicToggle.addEventListener('click',e=>{e.stopPropagation();toggleChristmasMusic();});
+document.addEventListener('pointerdown',()=>{if(!musicOn)startChristmasMusic();},{once:true,passive:true});
+document.addEventListener('keydown',()=>{if(!musicOn)startChristmasMusic();},{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&musicOn)stopChristmasMusic();});
 </script>
 </body>
 </html>
